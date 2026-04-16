@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ApexForge</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="noise"></div>
+
+    <div class="app-shell">
+      <header class="topbar glass-panel">
+        <div>
+          <p class="eyebrow">Performance Engineering For Top 0.1% Minds</p>
+          <h1>ApexForge</h1>
+          <p class="subcopy">
+            Adaptive JEE Advanced Mathematics + Competitive Programming training built to feel intense,
+            meaningful, and slightly dangerous.
+          </p>
+        </div>
+
+        <div class="topbar-right">
+          <div class="signal-chip">
+            <span class="label">State</span>
+            <span id="sessionSignal" class="value">Growth Zone Stable</span>
+          </div>
+          <div class="signal-chip">
+            <span class="label">Active Mode</span>
+            <span id="activeModeChip" class="value">Solo Training</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-grid">
+        <aside class="rail left-rail glass-panel">
+          <section class="panel-block">
+            <div class="block-head">
+              <h2>Operator</h2>
+              <span class="tag danger">No Fluff</span>
+            </div>
+            <label class="field-label" for="userName">Callsign</label>
+            <input id="userName" class="text-input" type="text" maxlength="24" placeholder="Apex Candidate" />
+
+            <div class="settings-grid">
+              <label class="toggle-card">
+                <span>Hardcore Clock</span>
+                <input id="hardcoreToggle" type="checkbox" />
+              </label>
+              <label class="toggle-card">
+                <span>Weakness Attack</span>
+                <input id="weaknessToggle" type="checkbox" />
+              </label>
+            </div>
+          </section>
+
+          <section class="panel-block">
+            <div class="block-head">
+              <h2>Modes</h2>
+              <span class="tag neutral">Live</span>
+            </div>
+            <div id="modeGrid" class="mode-grid"></div>
+          </section>
+
+          <section class="panel-block">
+            <div class="block-head">
+              <h2>Session Intel</h2>
+              <span class="tag accent">Adaptive</span>
+            </div>
+            <div class="stat-stack">
+              <div class="stat-row">
+                <span class="stat-label">Estimated Rating</span>
+                <strong id="ratingValue">1600</strong>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Growth Zone</span>
+                <strong id="growthZoneValue">1600 - 1720</strong>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Current Streak</span>
+                <strong id="streakValue">0</strong>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Pressure Fit</span>
+                <strong id="pressureFitValue">Stable</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-block">
+            <div class="block-head">
+              <h2>Leaderboard</h2>
+              <span class="tag gold">Local</span>
+            </div>
+            <div id="leaderboardList" class="leaderboard-list"></div>
+          </section>
+        </aside>
+
+        <main class="arena">
+          <section class="hero-strip glass-panel">
+            <div>
+              <p class="eyebrow">Challenge Engine</p>
+              <h2 id="problemHeadline">Instant challenge, zero warmup.</h2>
+              <p id="problemSubline" class="subcopy small">
+                The system is selecting problems at your maximum growth zone.
+              </p>
+            </div>
+
+            <div class="timer-card">
+              <span class="timer-label">Time Remaining</span>
+              <strong id="timerValue">--:--</strong>
+              <div class="timer-bar">
+                <div id="timerFill" class="timer-fill"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="challenge-panel glass-panel">
+            <div class="challenge-top">
+              <div class="chip-row">
+                <span id="problemTypeChip" class="tag accent">Integer</span>
+                <span id="problemRatingChip" class="tag neutral">Rating 1600</span>
+                <span id="problemTopicsChip" class="tag neutral">Algebra / DP</span>
+                <span id="problemSourceChip" class="tag gold">Curated Core</span>
+              </div>
+              <div class="chip-row">
+                <span id="riskChip" class="tag danger">Slightly Uncomfortable</span>
+                <span id="problemQualityChip" class="tag accent">Elite Signal</span>
+              </div>
+            </div>
+
+            <div class="problem-frame">
+              <h3 id="problemTitle">Loading target...</h3>
+              <p id="problemStatement" class="problem-statement"></p>
+              <pre id="problemSnippet" class="problem-snippet hidden"></pre>
+
+              <div id="optionsContainer" class="options-container"></div>
+
+              <div id="integerAnswerWrap" class="answer-wrap">
+                <label class="field-label" for="integerAnswer">Integer Answer</label>
+                <input id="integerAnswer" class="text-input mono-input" type="text" autocomplete="off" />
+              </div>
+
+              <div class="action-row">
+                <button id="submitBtn" class="action-btn primary">Lock Answer</button>
+                <button id="hintOneBtn" class="action-btn">Hint 1</button>
+                <button id="hintTwoBtn" class="action-btn">Hint 2</button>
+                <button id="solutionBtn" class="action-btn">Reveal Solution</button>
+                <button id="nextBtn" class="action-btn ghost">Next Challenge</button>
+              </div>
+
+              <div id="feedbackBanner" class="feedback-banner neutral">
+                Engage the engine. No tutorials. No mercy.
+              </div>
+
+              <div class="reveal-grid">
+                <article class="reveal-card">
+                  <span class="reveal-title">Direction</span>
+                  <p id="hintOneText">Locked.</p>
+                </article>
+                <article class="reveal-card">
+                  <span class="reveal-title">Key Idea</span>
+                  <p id="hintTwoText">Locked.</p>
+                </article>
+                <article class="reveal-card wide">
+                  <span class="reveal-title">Deep Solution</span>
+                  <p id="solutionText">Locked until you commit.</p>
+                </article>
+                <article class="reveal-card wide">
+                  <span class="reveal-title">Alternate Angle</span>
+                  <p id="altText">Alternate methods appear after solution reveal.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <aside class="rail right-rail glass-panel">
+          <section class="panel-block">
+            <div class="block-head">
+              <h2>Weakness Map</h2>
+              <span class="tag danger">Attack</span>
+            </div>
+            <div id="weaknessList" class="topic-list"></div>
+          </section>
+
+          <section class="panel-block">
+            <div class="block-head">
+              <h2>Error Radar</h2>
+              <span class="tag neutral">Live</span>
+            </div>
+            <div id="errorMix" class="bars"></div>
+          </section>
+
+          <section class="panel-block">
+            <div class="block-head">
+              <h2>Cognitive Pattern</h2>
+              <span class="tag accent">Behavioral</span>
+            </div>
+            <div class="pattern-box">
+              <strong id="patternTitle">Calibrating...</strong>
+              <p id="patternDescription">
+                We are still collecting enough pressure data to classify your decision behavior.
+              </p>
+            </div>
+          </section>
+
+          <section class="panel-block">
+            <div class="block-head">
+              <h2>Recent Attempts</h2>
+              <span class="tag neutral">Signal</span>
+            </div>
+            <div id="attemptFeed" class="attempt-feed"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <script src="./questionBank.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
